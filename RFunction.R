@@ -9,7 +9,7 @@ library("lubridate")
 # logger.fatal(), logger.error(), logger.warn(), logger.info(), logger.debug(), logger.trace()
 
 # Showcase injecting app setting (parameter `year`)
-rFunction = function(data, sdk, year, ...) {
+rFunction = function(data, sdk, year, min_locations, ...) {
   logger.info(paste("Welcome to the", sdk))
   result <- if (any(lubridate::year(move2::mt_time(data)) == year)) { 
     data[lubridate::year(move2::mt_time(data)) == year,]
@@ -27,6 +27,11 @@ rFunction = function(data, sdk, year, ...) {
   } else {
     logger.warn("nothing to plot")
   }
+  # Optional: send an alert mail once the result has at least `min_locations` locations.
+  if (!is.null(result) && nrow(result) >= min_locations) {
+    moveapps::alert(paste("The result has", nrow(result), "locations."))
+  }
+
   # Showcase to access a file ('auxiliary files') that is 
   # a) provided by the app-developer and 
   # b) can be overridden by the workflow user.
