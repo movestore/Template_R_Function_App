@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.1.2] - 2026-12
+
+### Fixed
+- Fixed failing template sync workflow in app repositories:
+    - Updated `actions/checkout` to `v7` and `actions-template-sync` to `v2`, and added the job permissions the new action version needs
+    - Added `.github/workflows/` to `.github/.templatesyncignore`, since the sync cannot push changes to workflow files
+
 ## [4.1.1] - 2026-11
 
 ### Changed
